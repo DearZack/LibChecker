@@ -53,7 +53,7 @@ jobs:
 
           # Write JKS file from secret (exclude from git)
           printf '%s' "$JKS_BASE64" | base64 -d > release.jks
-          echo "release.jks" >> .gitignore
+          # echo "release.jks" >> .gitignore
 
           # Apply patch from secret (gzip + base64 to fit GitHub Secret size limit)
           printf '%s' "$PATCH_B64" | base64 -d | gunzip > /tmp/patch.diff
